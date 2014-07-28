@@ -22,7 +22,7 @@ When Asgard undertakes AWS management operations, for example a rolling upgrade,
 The following diagram depicts the main structures and their relationships:
 ![Detection Service Architecture](https://raw.githubusercontent.com/NICTA/pod-detection/e3933c41e18b6a11717e067d6738c78f6c91ebd8/doc/Detection%20Service%20Architecture.png)
 
-To customize the detection service with user-defined assertions, the user needs to write their own assertions inheriting from RepetitiveAssertion or Assertion. The detection service utilizes Spring Framework to load user-defined assertions at runtime and executes them in response to assertion requests sent by the logstash agent. The user-defined assertions as well as their hierarchical relationships with steps and processes are declared in a Spring Framework configuration file named spring-pod.xml. There is an example of this configuration file included in the Git repository. The following sections describe the main structures and their configuration details.
+To customize the detection service with user-defined assertions, the user needs to write their own assertions inheriting from `RepetitiveAssertion` or `Assertion`. The detection service utilizes Spring Framework to load user-defined assertions at runtime and executes them in response to assertion requests sent by the logstash agent. The user-defined assertions as well as their hierarchical relationships with steps and processes are declared in a Spring Framework configuration file named `spring-pod.xml`. There is an example of this configuration file included in the Git repository. The following sections describe the main structures and their configuration details.
 
 ## DetectionApplication
 
@@ -30,7 +30,7 @@ The detection service is implemented as a Restlet web service. It receives HTTP 
 
 ## Process
 
-A process is merely a logical grouping of steps of assertions. Its name and type attributes are descriptive information only. In the Spring Framework configuration file, processes are configured like this:
+A process is merely a logical grouping of steps of assertions. Its `name` and `type` attributes are descriptive information only. In the Spring Framework configuration file, processes are configured like this:
 
     <beans xmlns="http://www.springframework.org/schema/beans">
         <bean name="detectionServiceContext" class="au.com.nicta.ssrg.pod.DetectionServiceContext">
@@ -76,7 +76,7 @@ A process is merely a logical grouping of steps of assertions. Its name and type
 
 ## Step
 
-A step is a list of assertions executed when triggered via a corresponding URL. Its name is a piece of descriptive information only. Its start(Map<String, Object>) method receives parsed attributes from requesting URL and run the assertions one by one with these attributes. When configured, each step is provided with an assertionkeys list. These assertion keys are actually bean names in the Spring Framework configuration file and are used to create assertion objects during the execution of the start(Map<String, Object>) method of the step.
+A step is a list of assertions executed when triggered via a corresponding URL. Its `name` is a piece of descriptive information only. Its `start(Map<String, Object>)` method receives parsed attributes from requesting URL and run the assertions one by one with these attributes. When configured, each step is provided with an `assertionkeys` list. These assertion keys are actually bean names in the Spring Framework configuration file and are used to create assertion objects during the execution of the `start(Map<String, Object>)` method of the step.
 
     <beans xmlns="http://www.springframework.org/schema/beans">
         <bean name="detectionServiceContext" class="au.com.nicta.ssrg.pod.DetectionServiceContext">
@@ -122,7 +122,7 @@ A step is a list of assertions executed when triggered via a corresponding URL. 
 
 ## Assertion
 
-Assertion objects undertake the real asserting actions and record the results through AssertionLogger into the assertion log. The Assertion class is abstract and intended to be inherited by user-defined assertions. Its name attribute can be configured via a dedicated property, with a default value the same as its bean name present in the configuration file. Its init(Map<String, Object>) method accepts attributes parsed from requesting URL and is called before start() method. The three assert methods – assertPass(String, Object …), assertFail(String, Object …) and assertError(String, Object …) – change the status of the assertion to PASS/FAIL/ERROR respectively and record a line in the assertion log with the formatted message provided by the user. Their first parameter is the message format and all the parameters will be delegated to log4j loggers.
+`Assertion` objects undertake the real asserting actions and record the results through `AssertionLogger` into the assertion log. The `Assertion` class is abstract and intended to be inherited by user-defined assertions. Its `name` attribute can be configured via a dedicated property, with a default value the same as its bean name present in the configuration file. Its `init(Map<String, Object>)` method accepts attributes parsed from requesting URL and is called before `start()` method. The three assert methods – `assertPass(String, Object …)`, `assertFail(String, Object …)` and `assertError(String, Object …)` – change the status of the assertion to `PASS`/`FAIL`/`ERROR` respectively and record a line in the assertion log with the formatted message provided by the user. Their first parameter is the message format and all the parameters will be delegated to log4j loggers.
 
     <bean name="asgInstanceNumAssertion"
         class="au.com.nicta.ssrg.pod.assertion.AsgInstanceNumAssertion"
@@ -133,7 +133,7 @@ Assertion objects undertake the real asserting actions and record the results th
 
 ## RepetitiveAssertion
 
-Once triggered, a RepetitiveAssertion object executes its work() methods maxRepetition times, with a initialDelay milliseconds wait before the first execution and delay milliseconds waits between consecutive executions. Its work() method is intended to be overridden instead of the start() method, which is declared final in RepetitiveAssertion.
+Once triggered, a `RepetitiveAssertion` object executes its `work()` methods `maxRepetition` times, with a `initialDelay` milliseconds wait before the first execution and `delay` milliseconds waits between consecutive executions. Its `work()` method is intended to be overridden instead of the `start()` method, which is declared final in `RepetitiveAssertion`.
 
     <bean
         name="asgInstanceNumWithLaunchConfigAssertion" 
@@ -148,16 +148,16 @@ Once triggered, a RepetitiveAssertion object executes its work() methods maxRepe
 
 ## Detection Service
 
-The detection service should be running before starting the logstash process. To run the detection service, simply load the pod-[version].jar file with java:
+The detection service should be running before starting the logstash process. To run the detection service, simply load the `pod-[version].jar` file with java:
 
     java -cp pod-[version].jar:ext.jar au.nicta.com.ssrg.pod.DetectionService
 
-assuming ext.jar contains user-defined assertion classes.
+assuming `ext.jar` contains user-defined assertion classes.
 
-A configuration file named spring-pod.xml should be present in Java class path, for instance in the same package of user-defined assertions. This configuration file contains assertion definitions read by the detection service to hook assertions with designated URLs. Once the logstash agent requests a designated URL, corresponding assertions will be triggered and assertion log lines will be generated during execution of these assertions.
+A configuration file named `spring-pod.xml` should be present in Java class path, for instance in the same package of user-defined assertions. This configuration file contains assertion definitions read by the detection service to hook assertions with designated URLs. Once the logstash agent requests a designated URL, corresponding assertions will be triggered and assertion log lines will be generated during execution of these assertions.
 
 ## Logstash
 
-The purpose of using logstash to parse the operation log is to filter out log lines that should trigger specific assertions. With this purpose, a directory named pod-config containing configuration files is provided in the Git repository as an example to demonstrate how to configure logstash. We can start a logstash agent using the following command:
+The purpose of using logstash to parse the operation log is to filter out log lines that should trigger specific assertions. With this purpose, a directory named `pod-config` containing configuration files is provided in the Git repository as an example to demonstrate how to configure logstash. We can start a logstash agent using the following command:
 
     bin/logstash -agent -f pod-config/logstash-pod.conf
