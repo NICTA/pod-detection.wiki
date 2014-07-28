@@ -1,0 +1,6 @@
+# Usage Scenario
+
+This diagram shows a typical usage scenario of POD Detection:
+![Usage Scenario](https://raw.githubusercontent.com/NICTA/pod-detection/e3933c41e18b6a11717e067d6738c78f6c91ebd8/doc/Usage%20Scenario.png)
+
+When Asgard undertakes AWS management operations, for example a rolling upgrade, it generates an operation log store. Some log lines mark the key activities of the operation process and when they happen, we want to trigger some assertions against AWS. A logstash agent and a detection service achieve this cooperatively. The logstash agent monitors the operation log store, parses log lines and find out those that mark key activities. Every time finding such a log line, the agent sends a HTTP request to the detection service. The detection service tries to match each request with an assertion step via the requested URL and executes the matched step by triggering all the assertions grouped in it. Assertions generate log lines based on their results in an assertion log store, which is also monitored by the logstash agent. The logstash agent combines the assertion log store and the operation log store into one log store.
