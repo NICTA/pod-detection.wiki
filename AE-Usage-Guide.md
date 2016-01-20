@@ -1,5 +1,3 @@
-# Usage Guide
-
 ## Detection Service
 
 The detection service should be running before starting the logstash process. To run the detection service, simply load the `pod-[version].jar` file with java:
