@@ -1,1 +1,3 @@
 CCaaS is an online conformance checking RESTful service that detects unfitting events and other errors using logs while they are written. Conformance checking, a method of process mining, is commonly used to assess how well a set of historic log traces fits a given process model, or vice versa. This can be useful for near-realtime detection of errors and deviations from the desired path. CCaaS also implements efficient detection of timing anomalies and violations of numerical invariants. More details can be found [here](http://ssrg.nicta.com.au/publications/nictaabstracts/8830.pdf).
+
+Demo [video](https://youtu.be/I-EjJGbvmzQ) on YouTube.
