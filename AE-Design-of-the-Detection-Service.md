@@ -1,5 +1,3 @@
-# Design of the Detection Service
-
 The following diagram depicts the main structures and their relationships:
 ![Detection Service Architecture](https://raw.githubusercontent.com/NICTA/pod-detection/e3933c41e18b6a11717e067d6738c78f6c91ebd8/doc/Detection%20Service%20Architecture.png)
 
