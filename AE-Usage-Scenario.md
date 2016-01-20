@@ -1,5 +1,3 @@
-# Usage Scenario
-
 This diagram shows a typical usage scenario of POD Detection:
 ![Usage Scenario](https://raw.githubusercontent.com/NICTA/pod-detection/e3933c41e18b6a11717e067d6738c78f6c91ebd8/doc/Usage%20Scenario.png)
 
